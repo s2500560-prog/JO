@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Menu, Moon, Sun } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { StateShell } from './components/StateShell';
 import {
@@ -95,10 +95,9 @@ export function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('home');
   const [stateMode, setStateMode] = useState<ScreenStateMode>('live');
   const [subScreen, setSubScreen] = useState<SubScreen>({ type: 'none' });
-  const [theme, setTheme] = useWorkshopSWR<'light' | 'dark'>('theme', 'light');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  // Preview override via ?autostart=1 for automated inspection
+  // Preview overrides via query params (?autostart=1, ?theme=dark) for automated inspection
   const [previewBypass, setPreviewBypass] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -115,8 +114,11 @@ export function App() {
   );
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    const isDark =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('theme') === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  }, []);
 
   // Section-specific selection pointers
   const [selectedReqId, setSelectedReqId] = useState<string | null>(null);
@@ -1093,32 +1095,6 @@ export function App() {
     return [...actionCmds, ...navCmds, ...orderCmds, ...customerCmds];
   }, [customers, navigateSection, openNewOrderIntake, openOrderDetail, orders]);
 
-  const themeToggleButton = (
-    <button
-      type="button"
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      aria-label={
-        theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
-      }
-      aria-pressed={theme === 'dark'}
-      title={
-        theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
-      }
-      className="btn-scale hit-slop h-10 px-3 continuous-control glass-frosted text-xs font-semibold text-[#1B1712] inline-flex items-center gap-1.5 hover:bg-white whitespace-nowrap shrink-0"
-    >
-      {theme === 'light' ? (
-        <>
-          <Moon className="w-3.5 h-3.5 text-[#8A3B12]" />
-          <span>Dark</span>
-        </>
-      ) : (
-        <>
-          <Sun className="w-3.5 h-3.5 text-[#F4B860]" />
-          <span>Light</span>
-        </>
-      )}
-    </button>
-  );
 
   // Show hardcoded Member Login screen unless logged in or ?autostart=1 preview
   if (!isLoggedIn && !previewBypass) {
@@ -1161,7 +1137,6 @@ export function App() {
             </span>
           </div>
         </div>
-        {themeToggleButton}
       </div>
 
       <main className="flex-1 w-full max-w-full min-w-0 py-1 lg:py-4 lg:pr-2 space-y-5 lg:space-y-6">
@@ -1171,10 +1146,6 @@ export function App() {
             <h1 className="text-2xl lg:text-3xl text-[#1B1712] leading-tight break-words">
               {title}
             </h1>
-          </div>
-
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            {themeToggleButton}
           </div>
         </header>
 

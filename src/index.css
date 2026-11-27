@@ -22,6 +22,10 @@
     scrollbar-gutter: stable;
   }
 
+  html:has(.login-card-surface) {
+    scrollbar-gutter: auto;
+  }
+
   html,
   body {
     width: 100%;
@@ -214,29 +218,42 @@
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
+[data-theme="dark"] input:not(.login-split-input)::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #A69986 !important;
+  opacity: 1;
+}
+
 [data-theme="dark"] kbd {
   background-color: rgba(45, 34, 26, 0.9) !important;
   color: #E6DDD0 !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
-[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-white:not(.rounded-full),
+[data-theme="dark"] .bg-white\/85:not(.login-card-surface),
 [data-theme="dark"] .bg-white\/80:not(.login-card-surface),
 [data-theme="dark"] .bg-white\/75,
 [data-theme="dark"] .bg-white\/70,
-[data-theme="dark"] .bg-white\/60 {
+[data-theme="dark"] .bg-white\/65,
+[data-theme="dark"] .bg-white\/60,
+[data-theme="dark"] .bg-white\/55,
+[data-theme="dark"] .bg-white\/50,
+[data-theme="dark"] .bg-white\/45,
+[data-theme="dark"] .bg-white\/40 {
   background-color: rgba(45, 34, 26, 0.85) !important;
   color: #F5F2EA;
 }
 
 [data-theme="dark"] .hover\:bg-white:hover,
+[data-theme="dark"] .hover\:bg-white\/80:hover,
 [data-theme="dark"] .hover\:bg-white\/70:hover,
 [data-theme="dark"] .hover\:bg-white\/60:hover,
 [data-theme="dark"] .hover\:bg-white\/55:hover,
 [data-theme="dark"] .hover\:bg-white\/50:hover,
 [data-theme="dark"] .hover\:bg-white\/45:hover,
 [data-theme="dark"] .hover\:bg-white\/40:hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
 }
 
 [data-theme="dark"] .bg-\[\#F5F2EA\],
@@ -248,12 +265,23 @@
   background-color: rgba(255, 255, 255, 0.16) !important;
 }
 
-[data-theme="dark"] button.bg-\[\#1B1712\] {
+[data-theme="dark"] button.bg-\[\#1B1712\],
+[data-theme="dark"] button.bg-\[\#1B1712\]:hover {
   background-color: #EFEAE0 !important;
   color: #1B1712 !important;
 }
 
-[data-theme="dark"] button.bg-white {
+[data-theme="dark"] button.bg-\[\#1B1712\] .text-white,
+[data-theme="dark"] button.bg-\[\#1B1712\] .text-\[\#1B1712\] {
+  color: #1B1712 !important;
+}
+
+[data-theme="dark"] button.bg-\[\#1B1712\] .text-white\/75 {
+  color: #4A4237 !important;
+}
+
+[data-theme="dark"] .glass-dark button.bg-white,
+[data-theme="dark"] .glass-dark button.bg-white:hover {
   background-color: #EFEAE0 !important;
   color: #1B1712 !important;
 }

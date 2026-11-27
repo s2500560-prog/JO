@@ -3,7 +3,6 @@ import {
   Camera,
   CheckCircle2,
   Hammer,
-  Image as ImageIcon,
 } from 'lucide-react';
 import { FormError } from '../components/FormError';
 import { FurnitureIllustration } from '../components/FurnitureIllustration';
@@ -42,7 +41,6 @@ export const ProductionScreen: React.FC<ProductionScreenProps> = ({
   onSelectJob,
   onAdvanceStage,
 }) => {
-  const [subView, setSubView] = useState<'queue' | 'gallery'>('queue');
   const [stageFilter, setStageFilter] = useState<'All' | ProductionStage>('All');
   const [showAdvanceSheet, setShowAdvanceSheet] = useState(false);
 
@@ -356,102 +354,35 @@ export const ProductionScreen: React.FC<ProductionScreenProps> = ({
     );
   }
 
-  // Queue vs Gallery switcher
   const queueJobs = sortProductionQueue(orders).filter(
     (o) => stageFilter === 'All' || o.stage === stageFilter,
   );
 
   return (
     <div className="space-y-6 w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div
-          role="tablist"
-          aria-label="Production views"
-          className="inline-flex items-center gap-1 p-1 rounded-xl glass-frosted overflow-x-auto max-w-full"
-        >
+      <div
+        role="group"
+        aria-label="Filter production queue by stage"
+        className="flex items-center gap-2 flex-wrap"
+      >
+        {(['All', ...PRODUCTION_STAGES] as const).map((st) => (
           <button
+            key={st}
             type="button"
-            role="tab"
-            aria-selected={subView === 'queue'}
-            onClick={() => setSubView('queue')}
-            className={`h-9 px-3.5 sm:px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-              subView === 'queue'
-                ? 'bg-[#1B1712] text-white'
-                : 'text-[#4A4237] hover:text-[#1B1712]'
+            onClick={() => setStageFilter(st)}
+            aria-pressed={stageFilter === st}
+            className={`btn-scale h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap ${
+              stageFilter === st
+                ? 'bg-[#8A3B12] text-white'
+                : 'glass-frosted text-[#4A4237] hover:text-[#1B1712]'
             }`}
           >
-            <Hammer className="w-3.5 h-3.5" />
-            Production Queue
+            {st}
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subView === 'gallery'}
-            onClick={() => setSubView('gallery')}
-            className={`h-9 px-3.5 sm:px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-              subView === 'gallery'
-                ? 'bg-[#1B1712] text-white'
-                : 'text-[#4A4237] hover:text-[#1B1712]'
-            }`}
-          >
-            <ImageIcon className="w-3.5 h-3.5" />
-            Milestone Gallery ({photos.length})
-          </button>
-        </div>
-
-        {subView === 'queue' && (
-          <div className="flex items-center gap-2 flex-wrap">
-            {(['All', ...PRODUCTION_STAGES] as const).map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStageFilter(st)}
-                aria-pressed={stageFilter === st}
-                className={`h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap ${
-                  stageFilter === st
-                    ? 'bg-[#8A3B12] text-white'
-                    : 'glass-frosted text-[#4A4237] hover:text-[#1B1712]'
-                }`}
-              >
-                {st}
-              </button>
-            ))}
-          </div>
-        )}
+        ))}
       </div>
 
-      {subView === 'gallery' ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-          {photos.map((ph) => (
-            <button
-              key={ph.id}
-              type="button"
-              onClick={() => onSelectJob(ph.joNumber)}
-              className="w-full glass-clear continuous-card p-4 text-left space-y-3 hover:bg-white/60 transition-colors"
-            >
-              <FurnitureIllustration
-                kind={ph.furnitureKind}
-                stage={ph.stage}
-                size="lg"
-              />
-              <div className="min-w-0 break-words">
-                <div className="flex items-center justify-between text-xs gap-2">
-                  <span className="font-code text-[#8A3B12]">
-                    {ph.joNumber}
-                  </span>
-                  <span className="text-[#5C5446] tabular-nums">
-                    {ph.capturedAt}
-                  </span>
-                </div>
-                <div className="text-sm font-semibold text-[#1B1712] mt-1 break-words">
-                  {ph.caption}
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="w-full glass-clear continuous-card divide-y divide-[#D9D2C3]/70">
+      <div className="w-full glass-clear continuous-card divide-y divide-[#D9D2C3]/70">
           {queueJobs.map((job) => {
             const stageIdx = job.stage
               ? PRODUCTION_STAGES.indexOf(job.stage)
@@ -508,8 +439,7 @@ export const ProductionScreen: React.FC<ProductionScreenProps> = ({
               </div>
             );
           })}
-        </div>
-      )}
+      </div>
     </div>
   );
 };
